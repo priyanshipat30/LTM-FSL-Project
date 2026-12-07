@@ -1,0 +1,64 @@
+<template>
+    <b><div class="slds-text-align_center slds-text-heading_small">Courtesy Work Order</div></b>
+
+    <template if:true={hasErrors}>
+        <div class="slds-p-around_small">
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <span class="slds-assistive-text">error</span>
+
+                <div class="slds-text-body_small" style="font-size: 12px">
+                    <ul class="slds-m-left_medium" style="list-style-type: disc">
+                        <template for:each={errorMessages} for:item="msg">
+                            <li key={msg} style="list-style-type: disc; list-style-position: inside">{msg}</li>
+                        </template>
+                    </ul>
+                </div>
+
+                <div class="slds-notify__close">
+                    <lightning-button-icon icon-name="utility:close" variant="bare-inverse" onclick={clearErrors} alternative-text="Close">
+                    </lightning-button-icon>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <div class="slds-p-around_medium slds-is-relative">
+        <template if:true={isLoading}>
+            <div
+                style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(255, 255, 255, 0.1); z-index: 9999;
+                    display: flex; align-items: center; justify-content: center;">
+                <lightning-spinner alternative-text="Loading" size="medium" variant="brand"></lightning-spinner>
+            </div>
+        </template>
+
+        <lightning-input label="Location" value={locationName} disabled></lightning-input>
+
+        <lightning-input
+            label="Labor Time (Hours)"
+            type="text"
+            inputmode="decimal"
+            value={laborHours}
+            onchange={handleLaborHours}
+            onkeydown={handleDecimalKeyDown}
+            field-level-help="Enter Labor Hours in decimals: 0.1 = 6 min, 0.2 = 12 min, 0.5 = 30 min, 1.0 = 60 min."
+            required="true">
+        </lightning-input>
+
+        <lightning-input
+            label="Travel Hours"
+            type="text"
+            inputmode="decimal"
+            value={travelHours}
+            onchange={handleTravelHours}
+            onkeydown={handleDecimalKeyDown}
+            field-level-help="Enter Travel Hours in decimals: 0.1 = 6 min, 0.2 = 12 min, 0.5 = 30 min, 1.0 = 60 min."
+            required="true">
+        </lightning-input>
+
+        <lightning-textarea label="Comments" value={comments} onchange={handleComments}></lightning-textarea>
+
+        <div class="slds-m-top_medium">
+            <lightning-button variant="brand" label="Submit" onclick={handleSubmit}></lightning-button>
+        </div>
+    </div>
+</template>
